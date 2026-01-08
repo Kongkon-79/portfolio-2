@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode - purple professional palette */
+  --background: oklch(0.97 0.02 300);       /* soft off-white with warm tint */
+  --foreground: oklch(0.12 0.01 300);       /* dark charcoal text */
+  --card: oklch(0.95 0.02 300);             /* subtle card background */
+  --card-foreground: oklch(0.12 0.01 300);
+  --popover: oklch(0.96 0.02 300);
+  --popover-foreground: oklch(0.12 0.01 300);
+  --primary: oklch(0.55 0.18 280);          /* rich purple for primary elements */
+  --primary-foreground: oklch(0.97 0.02 300);
+  --secondary: oklch(0.65 0.12 320);        /* soft lilac accent */
+  --secondary-foreground: oklch(0.12 0.01 300);
+  --muted: oklch(0.72 0.02 300);            /* neutral muted gray */
+  --muted-foreground: oklch(0.48 0.01 300);
+  --accent: oklch(0.55 0.18 280);           /* same as primary for consistency */
+  --accent-foreground: oklch(0.97 0.02 300);
+  --destructive: oklch(0.57 0.22 25);       /* professional red for alerts */
+  --destructive-foreground: oklch(0.97 0.02 300);
+  --border: oklch(0.85 0.01 300);
+  --input: oklch(0.93 0.01 300);
+  --ring: oklch(0.55 0.18 280);
+  --chart-1: oklch(0.55 0.18 280);          /* primary purple */
+  --chart-2: oklch(0.65 0.12 320);          /* lilac */
+  --chart-3: oklch(0.7 0.15 240);           /* soft teal-ish accent */
+  --chart-4: oklch(0.8 0.18 30);            /* amber for contrast */
+  --chart-5: oklch(0.63 0.14 300);          /* violet accent */
+  --radius: 0.625rem;
+  --sidebar: oklch(0.95 0.02 300);
+  --sidebar-foreground: oklch(0.12 0.01 300);
+  --sidebar-primary: oklch(0.55 0.18 280);
+  --sidebar-primary-foreground: oklch(0.97 0.02 300);
+  --sidebar-accent: oklch(0.65 0.12 320);
+  --sidebar-accent-foreground: oklch(0.12 0.01 300);
+  --sidebar-border: oklch(0.85 0.01 300);
+  --sidebar-ring: oklch(0.55 0.18 280);
+}
+
+.dark {
+  /* Dark mode - purple professional palette */
+  --background: oklch(0.12 0.02 300);       /* deep charcoal background */
+  --foreground: oklch(0.95 0.02 300);       /* off-white text */
+  --card: oklch(0.18 0.03 300);             /* dark card */
+  --card-foreground: oklch(0.95 0.02 300);
+  --popover: oklch(0.15 0.02 300);
+  --popover-foreground: oklch(0.95 0.02 300);
+  --primary: oklch(0.55 0.18 280);          /* rich purple */
+  --primary-foreground: oklch(0.95 0.02 300);
+  --secondary: oklch(0.48 0.12 320);        /* soft lilac accent */
+  --secondary-foreground: oklch(0.95 0.02 300);
+  --muted: oklch(0.28 0.01 300);            /* dark muted text */
+  --muted-foreground: oklch(0.72 0.02 300);
+  --accent: oklch(0.55 0.18 280);
+  --accent-foreground: oklch(0.95 0.02 300);
+  --destructive: oklch(0.57 0.22 25);
+  --destructive-foreground: oklch(0.95 0.02 300);
+  --border: oklch(0.22 0.01 300);
+  --input: oklch(0.18 0.01 300);
+  --ring: oklch(0.55 0.18 280);
+  --chart-1: oklch(0.55 0.18 280);
+  --chart-2: oklch(0.48 0.12 320);
+  --chart-3: oklch(0.7 0.15 240);
+  --chart-4: oklch(0.8 0.18 30);
+  --chart-5: oklch(0.63 0.14 300);
+  --sidebar: oklch(0.18 0.02 300);
+  --sidebar-foreground: oklch(0.95 0.02 300);
+  --sidebar-primary: oklch(0.55 0.18 280);
+  --sidebar-primary-foreground: oklch(0.95 0.02 300);
+  --sidebar-accent: oklch(0.38 0.12 320);
+  --sidebar-accent-foreground: oklch(0.95 0.02 300);
+  --sidebar-border: oklch(0.22 0.01 300);
+  --sidebar-ring: oklch(0.55 0.18 280);
+}
+
+
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out both;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
